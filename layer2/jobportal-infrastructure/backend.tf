@@ -1,8 +1,8 @@
 terraform {
   backend "s3" {
-    bucket  = "cloudbinary-dev-jobportal-tfstate-2026"
+    bucket  = "ui-api-db-depolyment "
     key     = "dev/layer-2/jobportal/terraform.tfstate"
-    region  = "us-east-1"
+    region  = "ap-southeast-2"
     encrypt = true
     #use_lockfile = true
     #profile = "svc-iac-demo"

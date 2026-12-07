@@ -19,7 +19,7 @@ phases:
     commands:
       - echo "Validating AWS identity and Terraform formatting..."
       - aws sts get-caller-identity
-      - cd layer1/iac/
+      - cd terraform-layer-app-iac_layer/layer1/iac
       - terraform fmt -check -recursive || true
       - terraform init
 

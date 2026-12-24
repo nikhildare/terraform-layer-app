@@ -29,7 +29,8 @@ phases:
         fi
       - terraform fmt -check -recursive || true
       - terraform init
-
+      - terraform workspace show
+      - terraform state list
   build:
     commands:
       - echo "Validating and planning Layer-2 Application Infrastructure..."

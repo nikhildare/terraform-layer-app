@@ -1,4 +1,4 @@
-data "terraform_remote_state" "layer_1" {
+git data "terraform_remote_state" "layer_1" {
   backend = "s3"
 
   config = {

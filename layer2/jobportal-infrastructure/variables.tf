@@ -16,7 +16,7 @@ variable "application" {
 
 variable "layer1_state_bucket" {
   type    = string
-  default = "cloudbinary-dev-jobportal-tfstate-2026"
+  default = "ui-api-db-depolyment"
 }
 
 variable "layer1_state_key" {

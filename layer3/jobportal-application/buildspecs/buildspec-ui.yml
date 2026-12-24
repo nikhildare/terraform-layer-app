@@ -4,10 +4,10 @@ version: 0.2
 env:
   shell: bash
   variables:
-    AWS_REGION: "us-east-1"
+    AWS_REGION: "ap-southeast-2"
     ENVIRONMENT: "dev"
     APPLICATION: "jobportal"
-    ARTIFACT_BUCKET: "cloudbinary-dev-jobportal-tfstate-2026"
+    ARTIFACT_BUCKET: "us-api-db-deployment"
     RELEASE: "latest"
 
 phases:

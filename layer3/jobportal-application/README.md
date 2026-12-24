@@ -50,7 +50,7 @@ flowchart TB
 
 | Path | Description |
 |---|---|
-| `config.env` | Shared settings (`us-east-1`, `dev`, `jobportal`, Layer-2 ALB/ASG/RDS names, S3 artifact bucket) |
+| `config.env` | Shared settings (`ap-southeast-2`, `dev`, `jobportal`, Layer-2 ALB/ASG/RDS names, S3 artifact bucket) |
 | `ui/` | Frontend static files (`index.html`, `styles.css`, `app.js`) + `nginx.conf` (`/var/www/jobportal`) |
 | `api/` | FastAPI backend (`app.py` with both `/health` for ALB TG and `/api/health`, `requirements.txt`, `jobportal-api.service`) |
 | `db/` | `init.sql` (idempotent MySQL schema for RDS `jobportal` database) |
@@ -67,7 +67,7 @@ flowchart TB
 
 ## CodeBuild Execution Order (All 3 Layers)
 
-Create CodeBuild projects pointing to GitHub branch **`jobportal`** in region **`us-east-1`**:
+Create CodeBuild projects pointing to GitHub branch **`jobportal`** in region **`ap-southeast-2`**:
 
 | Order | Layer | CodeBuild Project (Suggested Name) | Buildspec Path |
 |---|---|---|---|
@@ -79,7 +79,7 @@ Create CodeBuild projects pointing to GitHub branch **`jobportal`** in region **
 | **3d** | Layer 3 (UI + Smoke Test) | `jobportal-layer3-ui` | `jobportal-application/buildspecs/buildspec-ui.yml` |
 
 ### Required CodeBuild Service Role Permissions (for Layer 3)
-- **S3**: `s3:GetObject`, `s3:PutObject`, `s3:ListBucket` on `arn:aws:s3:::cloudbinary-dev-jobportal-tfstate-2026` (or your `ARTIFACT_BUCKET`)
+- **S3**: `s3:GetObject`, `s3:PutObject`, `s3:ListBucket` on `arn:aws:s3:::us-api-db-deployment` (or your `ARTIFACT_BUCKET`)
 - **Auto Scaling / ELBv2**: `autoscaling:DescribeAutoScalingGroups`, `elasticloadbalancing:DescribeLoadBalancers`, `elasticloadbalancing:DescribeTargetGroups`, `elasticloadbalancing:DescribeTargetHealth`
 - **RDS & Secrets Manager**: `rds:DescribeDBInstances`, `secretsmanager:GetSecretValue` (for RDS managed master secret)
 - **SSM**: `ssm:SendCommand`, `ssm:GetCommandInvocation`

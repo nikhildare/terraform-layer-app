@@ -29,7 +29,8 @@ phases:
         fi
       - terraform fmt -check -recursive || true
       - terraform init
-      - terraform import aws_db_subnet_group.jobportal cloudbinary-dev-jobportal-db-subnet-group
+      - terraform workspace show
+      - terraform state list | grep aws_db_subnet_group || true
       - terraform state list | grep aws_db_subnet_grouperraform workspace show
       - terraform state list
   build:

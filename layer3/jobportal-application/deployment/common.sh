@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Shared helper functions executed on private Layer-2 EC2 instances via SSM.
 set -euo pipefail
-export DEBIAN_FRONTEND=noninteractive
 export PATH="$PATH:/snap/bin:/usr/local/bin"
 
 log() {
@@ -17,14 +16,31 @@ wait_for_boot() {
   done
 }
 
-apt_install() {
-  local missing=()
-  for pkg in "$@"; do
-    dpkg -s "$pkg" >/dev/null 2>&1 || missing+=("$pkg")
-  done
-  if [ "${#missing[@]}" -gt 0 ]; then
-    log "Installing packages: ${missing[*]}"
-    apt-get -o DPkg::Lock::Timeout=300 update -y
-    apt-get -o DPkg::Lock::Timeout=300 install -y "${missing[@]}"
+install_packages() {
+  if command -v apt-get >/dev/null 2>&1; then
+    local missing=()
+    for pkg in "$@"; do
+      dpkg -s "$pkg" >/dev/null 2>&1 || missing+=("$pkg")
+    done
+    if [ "${#missing[@]}" -gt 0 ]; then
+      log "Installing packages: ${missing[*]}"
+      export DEBIAN_FRONTEND=noninteractive
+      apt-get -o DPkg::Lock::Timeout=300 update -y
+      apt-get -o DPkg::Lock::Timeout=300 install -y "${missing[@]}"
+    fi
+  elif command -v dnf >/dev/null 2>&1 || command -v yum >/dev/null 2>&1; then
+    local packages=()
+    for pkg in "$@"; do
+      [ "$pkg" = "python3-venv" ] || packages+=("$pkg")
+    done
+    log "Installing packages: ${packages[*]}"
+    if command -v dnf >/dev/null 2>&1; then
+      dnf install -y "${packages[@]}"
+    else
+      yum install -y "${packages[@]}"
+    fi
+  else
+    echo "ERROR: No supported package manager found (apt-get, dnf, or yum)" >&2
+    return 1
   fi
 }

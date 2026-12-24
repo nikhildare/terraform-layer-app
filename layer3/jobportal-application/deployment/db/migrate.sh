@@ -18,7 +18,7 @@ APP_DIR="/opt/jobportal-api"
 [ -f "$SQL_FILE" ] || { echo "ERROR: SQL file not found at $SQL_FILE" >&2; exit 1; }
 
 wait_for_boot
-apt_install python3 python3-venv python3-pip
+install_packages python3 python3-venv python3-pip
 
 log "Ensuring PyMySQL & cryptography are available in $APP_DIR/venv"
 mkdir -p "$APP_DIR"

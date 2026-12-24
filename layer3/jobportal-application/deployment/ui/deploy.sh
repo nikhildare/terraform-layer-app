@@ -10,20 +10,38 @@ source "$RELEASE_DIR/deployment/common.sh"
 APP_DIR="/var/www/jobportal"
 
 wait_for_boot
-apt_install nginx unzip curl
+install_packages nginx unzip curl
+
+if getent passwd nginx >/dev/null 2>&1; then
+  NGINX_USER="nginx"
+elif getent passwd www-data >/dev/null 2>&1; then
+  NGINX_USER="www-data"
+else
+  echo "ERROR: Could not determine the Nginx service user" >&2
+  exit 1
+fi
+NGINX_GROUP="$(id -gn "$NGINX_USER")"
 
 log "Deploying Job Portal UI static files to $APP_DIR"
 mkdir -p "$APP_DIR"
 find "$APP_DIR" -mindepth 1 -delete
 cp "$RELEASE_DIR/ui/index.html" "$RELEASE_DIR/ui/styles.css" "$RELEASE_DIR/ui/app.js" "$APP_DIR/"
 echo "${APP_VERSION:-unknown}" > "$APP_DIR/version.txt"
-chown -R www-data:www-data "$APP_DIR"
+chown -R "$NGINX_USER:$NGINX_GROUP" "$APP_DIR"
 chmod -R a+rX "$APP_DIR"
 
 log "Configuring Nginx for $APP_DIR (ALB routes /api/* directly to API Target Group)"
-install -m 0644 "$RELEASE_DIR/ui/nginx.conf" /etc/nginx/sites-available/jobportal
-ln -sf /etc/nginx/sites-available/jobportal /etc/nginx/sites-enabled/jobportal
-rm -f /etc/nginx/sites-enabled/default
+if [ -d /etc/nginx/sites-available ] && [ -d /etc/nginx/sites-enabled ]; then
+  install -m 0644 "$RELEASE_DIR/ui/nginx.conf" /etc/nginx/sites-available/jobportal
+  ln -sf /etc/nginx/sites-available/jobportal /etc/nginx/sites-enabled/jobportal
+  rm -f /etc/nginx/sites-enabled/default
+elif [ -d /etc/nginx/conf.d ]; then
+  install -m 0644 "$RELEASE_DIR/ui/nginx.conf" /etc/nginx/conf.d/jobportal.conf
+  rm -f /etc/nginx/conf.d/default.conf
+else
+  echo "ERROR: Could not find a supported Nginx configuration directory" >&2
+  exit 1
+fi
 
 nginx -t
 systemctl enable nginx

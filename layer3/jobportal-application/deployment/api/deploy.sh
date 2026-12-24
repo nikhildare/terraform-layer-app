@@ -15,7 +15,7 @@ DB_NAME="${DB_NAME:-jobportal}"
 APP_DIR="/opt/jobportal-api"
 
 wait_for_boot
-apt_install python3 python3-venv python3-pip unzip curl
+install_packages python3 python3-venv python3-pip unzip curl
 
 # Stop Layer-2 temporary health placeholder service so port 8000 is free for FastAPI
 if systemctl list-unit-files | grep -q '^jobportal-health.service'; then

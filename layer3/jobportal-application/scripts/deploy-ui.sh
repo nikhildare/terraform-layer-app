@@ -35,10 +35,19 @@ import base64, json, os
 
 d = "/tmp/jobportal-ui-release"
 script = f"""set -euo pipefail
-export DEBIAN_FRONTEND=noninteractive
 if command -v cloud-init >/dev/null 2>&1; then cloud-init status --wait >/dev/null 2>&1 || true; fi
-while fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1; do sleep 2; done
-dpkg -s unzip curl >/dev/null 2>&1 || (apt-get -o DPkg::Lock::Timeout=300 update -y && apt-get -o DPkg::Lock::Timeout=300 install -y unzip curl)
+if command -v apt-get >/dev/null 2>&1; then
+  export DEBIAN_FRONTEND=noninteractive
+  while fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1; do sleep 2; done
+  dpkg -s unzip curl >/dev/null 2>&1 || (apt-get -o DPkg::Lock::Timeout=300 update -y && apt-get -o DPkg::Lock::Timeout=300 install -y unzip curl)
+elif command -v dnf >/dev/null 2>&1; then
+  dnf install -y unzip curl
+elif command -v yum >/dev/null 2>&1; then
+  yum install -y unzip curl
+else
+  echo "ERROR: No supported package manager found (apt-get, dnf, or yum)" >&2
+  exit 1
+fi
 rm -rf {d} && mkdir -p {d}
 curl -fsSL '{os.environ["ZIP_URL"]}' -o {d}/jobportal-ui.zip
 curl -fsSL '{os.environ["SUM_URL"]}' -o {d}/SHA256SUMS

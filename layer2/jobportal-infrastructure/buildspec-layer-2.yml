@@ -31,7 +31,6 @@ phases:
       - terraform init
       - terraform workspace show
       - terraform state list | grep aws_db_subnet_group || true
-      - terraform state list | grep aws_db_subnet_grouperraform workspace show
       - terraform state list
   build:
     commands:

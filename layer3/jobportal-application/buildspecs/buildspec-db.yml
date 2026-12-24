@@ -21,9 +21,9 @@ phases:
   pre_build:
     commands:
       - echo "== Step 1 - Validating and Packaging DB Artifact =="
-      - bash jobportal-application/scripts/build-db.sh
+      - bash layer3/jobportal-application/scripts/build-db.sh
 
   build:
     commands:
       - echo "== Step 2 - Applying DB Schema to Layer-2 RDS MySQL via SSM =="
-      - bash jobportal-application/scripts/deploy-db.sh
+      - bash layer3/jobportal-application/scripts/deploy-db.sh

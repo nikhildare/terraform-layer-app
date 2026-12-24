@@ -73,10 +73,10 @@ Create CodeBuild projects pointing to GitHub branch **`jobportal`** in region **
 |---|---|---|---|
 | **1** | Layer 1 (Network) | `jobportal-layer1-network` | `iac/buildspec-infra-layer-1.yml` |
 | **2** | Layer 2 (App Infra) | `jobportal-layer2-infra` | `jobportal-infrastructure/buildspec-layer-2.yml` |
-| **3a** | Layer 3 (All-in-One) | `jobportal-layer3-app-all` | `jobportal-application/buildspecs/buildspec-all.yml` |
-| **3b** *(or separate jobs)* | Layer 3 (DB) | `jobportal-layer3-db` | `jobportal-application/buildspecs/buildspec-db.yml` |
-| **3c** | Layer 3 (API) | `jobportal-layer3-api` | `jobportal-application/buildspecs/buildspec-api.yml` |
-| **3d** | Layer 3 (UI + Smoke Test) | `jobportal-layer3-ui` | `jobportal-application/buildspecs/buildspec-ui.yml` |
+| **3a** | Layer 3 (All-in-One) | `jobportal-layer3-app-all` | `layer3/jobportal-application/buildspecs/buildspec-all.yml` |
+| **3b** *(or separate jobs)* | Layer 3 (DB) | `jobportal-layer3-db` | `layer3/jobportal-application/buildspecs/buildspec-db.yml` |
+| **3c** | Layer 3 (API) | `jobportal-layer3-api` | `layer3/jobportal-application/buildspecs/buildspec-api.yml` |
+| **3d** | Layer 3 (UI + Smoke Test) | `jobportal-layer3-ui` | `layer3/jobportal-application/buildspecs/buildspec-ui.yml` |
 
 ### Required CodeBuild Service Role Permissions (for Layer 3)
 - **S3**: `s3:GetObject`, `s3:PutObject`, `s3:ListBucket` on `arn:aws:s3:::us-api-db-deployment` (or your `ARTIFACT_BUCKET`)

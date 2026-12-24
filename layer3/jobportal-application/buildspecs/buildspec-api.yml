@@ -21,9 +21,9 @@ phases:
   pre_build:
     commands:
       - echo "== Step 1 - Validating and Packaging API Artifact =="
-      - bash jobportal-application/scripts/build-api.sh
+      - bash layer3/jobportal-application/scripts/build-api.sh
 
   build:
     commands:
       - echo "== Step 2 - Deploying FastAPI to Layer-2 API Auto Scaling Group via SSM =="
-      - bash jobportal-application/scripts/deploy-api.sh
+      - bash layer3/jobportal-application/scripts/deploy-api.sh

@@ -79,7 +79,7 @@ Create CodeBuild projects pointing to GitHub branch **`jobportal`** in region **
 | **3d** | Layer 3 (UI + Smoke Test) | `jobportal-layer3-ui` | `layer3/jobportal-application/buildspecs/buildspec-ui.yml` |
 
 ### Required CodeBuild Service Role Permissions (for Layer 3)
-- **S3**: `s3:GetObject`, `s3:PutObject`, `s3:ListBucket` on `arn:aws:s3:::us-api-db-deployment` (or your `ARTIFACT_BUCKET`)
+- **S3**: `s3:GetObject`, `s3:PutObject`, `s3:ListBucket` on `arn:aws:s3:::ui-api-db-depolyment` (or your `ARTIFACT_BUCKET`)
 - **Auto Scaling / ELBv2**: `autoscaling:DescribeAutoScalingGroups`, `elasticloadbalancing:DescribeLoadBalancers`, `elasticloadbalancing:DescribeTargetGroups`, `elasticloadbalancing:DescribeTargetHealth`
 - **RDS & Secrets Manager**: `rds:DescribeDBInstances`, `secretsmanager:GetSecretValue` (for RDS managed master secret)
 - **SSM**: `ssm:SendCommand`, `ssm:GetCommandInvocation`

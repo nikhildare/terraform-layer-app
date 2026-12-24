@@ -7,7 +7,7 @@ env:
     AWS_REGION: "ap-southeast-2"
     ENVIRONMENT: "dev"
     APPLICATION: "jobportal"
-    ARTIFACT_BUCKET: "us-api-db-deployment"
+    ARTIFACT_BUCKET: "ui-api-db-depolyment"
     RELEASE: "latest"
 
 phases:

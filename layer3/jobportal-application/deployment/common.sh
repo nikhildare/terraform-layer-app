@@ -31,13 +31,26 @@ install_packages() {
   elif command -v dnf >/dev/null 2>&1 || command -v yum >/dev/null 2>&1; then
     local packages=()
     for pkg in "$@"; do
-      [ "$pkg" = "python3-venv" ] || packages+=("$pkg")
+      case "$pkg" in
+        python3-venv)
+          continue
+          ;;
+        python3-pip)
+          python3 -m pip --version >/dev/null 2>&1 && continue
+          ;;
+        *)
+          command -v "$pkg" >/dev/null 2>&1 && continue
+          ;;
+      esac
+      packages+=("$pkg")
     done
-    log "Installing packages: ${packages[*]}"
-    if command -v dnf >/dev/null 2>&1; then
-      dnf install -y "${packages[@]}"
-    else
-      yum install -y "${packages[@]}"
+    if [ "${#packages[@]}" -gt 0 ]; then
+      log "Installing packages: ${packages[*]}"
+      if command -v dnf >/dev/null 2>&1; then
+        dnf install -y "${packages[@]}"
+      else
+        yum install -y "${packages[@]}"
+      fi
     fi
   else
     echo "ERROR: No supported package manager found (apt-get, dnf, or yum)" >&2

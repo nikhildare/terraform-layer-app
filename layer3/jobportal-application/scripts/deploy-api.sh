@@ -62,9 +62,11 @@ if command -v apt-get >/dev/null 2>&1; then
   while fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1; do sleep 2; done
   dpkg -s unzip curl >/dev/null 2>&1 || (apt-get -o DPkg::Lock::Timeout=300 update -y && apt-get -o DPkg::Lock::Timeout=300 install -y unzip curl)
 elif command -v dnf >/dev/null 2>&1; then
-  dnf install -y unzip curl
+  command -v unzip >/dev/null 2>&1 || dnf install -y unzip
+  command -v curl >/dev/null 2>&1 || dnf install -y curl
 elif command -v yum >/dev/null 2>&1; then
-  yum install -y unzip curl
+  command -v unzip >/dev/null 2>&1 || yum install -y unzip
+  command -v curl >/dev/null 2>&1 || yum install -y curl
 else
   echo "ERROR: No supported package manager found (apt-get, dnf, or yum)" >&2
   exit 1

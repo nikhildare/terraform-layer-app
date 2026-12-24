@@ -93,5 +93,5 @@ variable "db_multi_az" {
 variable "image_id" {
   description = "AMI ID for the EC2 instances"
   type        = string
-  default     = "ami-02fffd5f990bcc920" # Ubuntu Server 26.04 LTS (HVM),EBS General Purpose (SSD) Volume Type. Support available from Canonical (http://www.ubuntu.com/cloud/services).
+  default     = "ami-0edd0480cb423ddb7" # Ubuntu Server 26.04 LTS (HVM),EBS General Purpose (SSD) Volume Type. Support available from Canonical (http://www.ubuntu.com/cloud/services).
 }
